@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Untuk Komaria ❤️ - Dari Andra</title>
+    <!-- Font Estetik dari Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-cream: #fff9f5;
+            --bg-blush: #ffeef2;
+            --pastel-pink: #f8b4c4;
+            --soft-rose: #e87a90;
+            --deep-rose: #c9526b;
+            --text-dark: #5c3d46;
+            --text-muted: #8a6670;
+            --white: #ffffff;
+            --shadow-soft: 0 15px 35px rgba(232, 122, 144, 0.15);
+            --shadow-card: 0 20px 50px rgba(201, 82, 107, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, var(--bg-cream) 0%, var(--bg-blush) 50%, #fce4ec 100%);
+            min-height: 100vh;
+            color: var(--text-dark);
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* Latar Belakang Partikel Melayang & Bintang Berkilau */
+        #bg-effects {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .floating-heart {
+            position: absolute;
+            bottom: -40px;
+            color: var(--pastel-pink);
+            opacity: 0.6;
+            animation: floatUp linear infinite;
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: var(--white);
+            border-radius: 50%;
+            box-shadow: 0 0 8px 2px rgba(255, 215, 225, 0.9);
+            animation: twinkle ease-in-out infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            15% { opacity: 0.6; }
+            85% { opacity: 0.5; }
+            100% {
+                transform: translateY(-110vh) rotate(360deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.1; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1.3); }
+        }
+
+        /* Tombol Musik Mengambang */
+        .music-control {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            border: 1.5px solid var(--pastel-pink);
+            border-radius: 50px;
+            padding: 8px 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(232, 122, 144, 0.15);
+            transition: all 0.3s ease;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--deep-rose);
+        }
+
+        .music-control:hover {
+            transform: translateY(-2px);
+            background: var(--white);
+        }
+
+        .music-icon {
+            display: inline-block;
+            font-size: 1.1rem;
+        }
+
+        .playing .music-icon {
+            animation: pulseMusic 1.2s ease-in-out infinite;
+        }
+
+        @keyframes pulseMusic {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.25); }
+        }
+
+        /* Kontainer Utama */
+        .container {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 520px;
+            margin: 40px auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Halaman Pembuka (Intro Card) */
+        .intro-card {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(248, 180, 196, 0.5);
+            border-radius: 28px;
+            padding: 45px 30px;
+            text-align: center;
+            box-shadow: var(--shadow-card);
+            width: 100%;
+            transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: fadeInUp 0.9s ease-out;
+        }
+
+        .intro-card.hidden {
+            opacity: 0;
+            transform: translateY(-30px) scale(0.95);
+            pointer-events: none;
+            position: absolute;
+        }
+
+        .greeting-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.3rem;
+            color: var(--deep-rose);
+            margin-bottom: 18px;
+            line-height: 1.2;
+        }
+
+        .greeting-subtitle {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: var(--text-muted);
+            margin-bottom: 35px;
+            font-weight: 500;
+        }
+
+        /* Tombol Elegan */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--soft-rose), var(--deep-rose));
+            color: var(--white);
+            border: none;
+            padding: 15px 32px;
+            border-radius: 50px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(201, 82, 107, 0.3);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 14px 30px rgba(201, 82, 107, 0.4);
+        }
+
+        .btn-primary:active {
+            transform: translateY(1px) scale(0.98);
+        }
+
+        /* Bagian Animasi Amplop */
+        .envelope-section {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 0.6s ease;
+        }
+
+        .envelope-section.show {
+            display: flex;
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            width: 280px;
+            height: 190px;
+            margin: 30px auto;
+        }
+
+        .envelope-back {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+            background: #f29bb0;
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 15px 30px rgba(201, 82, 107, 0.2);
+        }
+
+        .envelope-letter-preview {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 86%;
+            height: 85%;
+            background: var(--white);
+            border-radius: 8px;
+            z-index: 2;
+            transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--soft-rose);
+            font-family: 'Caveat', cursive;
+            font-size: 1.6rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .envelope-front {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 140px solid #f7b2c3;
+            border-right: 140px solid #f5a6ba;
+            border-top: 95px solid transparent;
+            border-bottom: 95px solid #f8bfd0;
+            border-radius: 0 0 12px 12px;
+            z-index: 3;
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 140px solid transparent;
+            border-right: 140px solid transparent;
+            border-top: 110px solid #e87a90;
+            transform-origin: top;
+            transition: transform 0.7s ease, z-index 0.1s 0.35s;
+            z-index: 4;
+        }
+
+        .envelope-seal {
+            position: absolute;
+            top: 92px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.6rem;
+            z-index: 5;
+            transition: opacity 0.3s ease;
+        }
+
+        .envelope-wrapper.open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .envelope-wrapper.open .envelope-seal {
+            opacity: 0;
+        }
+
+        .envelope-wrapper.open .envelope-letter-preview {
+            transform: translate(-50%, -75px);
+        }
+
+        /* Surat Lengkap */
+        .letter-container {
+            display: none;
+            width: 100%;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .letter-container.show {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .letter-paper {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 38px 28px;
+            box-shadow: var(--shadow-card);
+            border: 1px solid rgba(248, 180, 196, 0.45);
+            position: relative;
+            background-image: radial-gradient(#ffeef2 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        .letter-paper::before {
+            content: '❝';
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            font-size: 3rem;
+            color: var(--pastel-pink);
+            font-family: 'Playfair Display', serif;
+            opacity: 0.6;
+        }
+
+        .letter-greeting {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--deep-rose);
+            margin-bottom: 20px;
+            margin-top: 10px;
+        }
+
+        .letter-body p {
+            font-size: 1rem;
+            line-height: 1.85;
+            color: var(--text-dark);
+            margin-bottom: 16px;
+            font-weight: 500;
+        }
+
+        .letter-signature {
+            font-family: 'Caveat', cursive;
+            font-size: 1.9rem;
+            color: var(--deep-rose);
+            text-align: right;
+            margin-top: 25px;
+            font-weight: 700;
+        }
+
+        /* Tombol Kejutan */
+        .surprise-section {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .btn-secondary {
+            background: var(--white);
+            color: var(--deep-rose);
+            border: 2px dashed var(--soft-rose);
+            padding: 13px 28px;
+            border-radius: 50px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.98rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 18px rgba(232, 122, 144, 0.12);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-blush);
+            transform: scale(1.04);
+        }
+
+        /* Modal Kejutan Lucu */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(92, 61, 70, 0.45);
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 200;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal-card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 35px 28px;
+            max-width: 380px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.18);
+            border: 2px solid var(--pastel-pink);
+            transform: scale(0.8);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .modal-overlay.active .modal-card {
+            transform: scale(1);
+        }
+
+        .modal-emoji {
+            font-size: 3.2rem;
+            margin-bottom: 12px;
+            display: block;
+            animation: wiggle 1.5s infinite ease-in-out;
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-10deg); }
+            75% { transform: rotate(10deg); }
+        }
+
+        .modal-title {
+            font-family: 'Playfair Display', serif;
+            color: var(--deep-rose);
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+        }
+
+        .modal-text {
+            font-size: 1.05rem;
+            line-height: 1.65;
+            color: var(--text-dark);
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        /* Bagian Penutup */
+        .closing-section {
+            margin-top: 45px;
+            margin-bottom: 20px;
+            text-align: center;
+            padding: 25px 15px;
+        }
+
+        .closing-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--deep-rose);
+            line-height: 1.35;
+            text-shadow: 0 4px 15px rgba(232, 122, 144, 0.25);
+        }
+
+        /* Animasi Hati Saat Layar Diklik */
+        .click-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 999;
+            font-size: 1.4rem;
+            user-select: none;
+            animation: clickPop 0.9s ease-out forwards;
+        }
+
+        @keyframes clickPop {
+            0% {
+                transform: translate(-50%, -50%) scale(0.4);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-50%, -110px) scale(1.4);
+                opacity: 0;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsif Smartphone */
+        @media (max-width: 480px) {
+            body { padding: 15px; }
+            .intro-card { padding: 38px 22px; }
+            .greeting-title { font-size: 1.95rem; }
+            .letter-paper { padding: 30px 22px; }
+            .closing-text { font-size: 1.65rem; }
+            .music-control {
+                top: 14px;
+                right: 14px;
+                padding: 7px 13px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Latar Belakang Animasi -->
+    <div id="bg-effects"></div>
+
+    <!-- Tombol Kontrol Musik -->
+    <button id="musicBtn" class="music-control" aria-label="Toggle Musik">
+        <span class="music-icon">🎵</span>
+        <span id="musicText">Putar Musik</span>
+    </button>
+
+    <main class="container">
+        <!-- Halaman Pertama -->
+        <section id="introCard" class="intro-card">
+            <h1 class="greeting-title">Hai, Komaria! ❤️</h1>
+            <p class="greeting-subtitle">
+                Selamat untuk kamu, manusia kesayangan yang kadang bikin gemas, kadang bikin pusing, tapi tetap jadi favoritku.
+            </p>
+            <button id="openLetterBtn" class="btn-primary">
+                Buka surat kecil dari Andra 💌
+            </button>
+        </section>
+
+        <!-- Transisi Amplop Terbuka -->
+        <section id="envelopeSection" class="envelope-section">
+            <div id="envelopeWrapper" class="envelope-wrapper">
+                <div class="envelope-back"></div>
+                <div class="envelope-letter-preview">Untuk Komaria...</div>
+                <div class="envelope-front"></div>
+                <div class="envelope-flap"></div>
+                <div class="envelope-seal">❤️</div>
+            </div>
+        </section>
+
+        <!-- Isi Surat Lengkap -->
+        <section id="letterContainer" class="letter-container">
+            <article class="letter-paper">
+                <h2 class="letter-greeting">Untuk Komaria,</h2>
+                <div class="letter-body">
+                    <p>Aku mungkin bukan orang paling romantis di dunia, bahkan terkadang suka bikin kamu geleng-geleng kepala.</p>
+                    <p>Tapi ada satu hal yang perlu kamu tahu, aku senang bisa mengenal kamu dan punya seseorang seistimewa kamu di hidupku.</p>
+                    <p>Terima kasih sudah menjadi Komaria yang selalu punya cara tersendiri untuk membuat hari-hariku lebih berwarna.</p>
+                    <p>Jangan lupa bahagia, jangan terlalu sering ngambek (walaupun kadang lucu juga sih 😆), dan tetap jadi diri kamu yang aku sayang.</p>
+                    <p>Semoga hari-harimu selalu dipenuhi hal baik, senyuman, dan kebahagiaan.</p>
+                </div>
+                <div class="letter-signature">With love, Andra ❤️</div>
+            </article>
+
+            <!-- Tombol Kejutan -->
+            <div class="surprise-section">
+                <button id="surpriseBtn" class="btn-secondary">
+                    Ada satu lagi nih 🤭
+                </button>
+            </div>
+
+            <!-- Penutup -->
+            <footer class="closing-section">
+                <h2 class="closing-text">You're my favorite person, Komaria. ❤️</h2>
+            </footer>
+        </section>
+    </main>
+
+    <!-- Popup Kejutan Lucu -->
+    <div id="surpriseModal" class="modal-overlay">
+        <div class="modal-card">
+            <span class="modal-emoji">🤭</span>
+            <h3 class="modal-title">Pesan Rahasia</h3>
+            <p class="modal-text">
+                Peringatan! Kamu terlalu menggemaskan. Andra tidak bertanggung jawab jika tiba-tiba kangen. 😂❤️
+            </p>
+            <button id="closeModalBtn" class="btn-primary">Hehe, iya deh ❤️</button>
+        </div>
+    </div>
+
+    <script>
+        // 1. Efek Latar Belakang: Hati Melayang & Bintang Berkilau
+        const bgEffects = document.getElementById('bg-effects');
+        const heartSymbols = ['♥', '❤', '♡', '💕'];
+
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            heart.innerText = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 14 + 12) + 'px';
+            heart.style.animationDuration = (Math.random() * 6 + 7) + 's';
+            bgEffects.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 13000);
+        }
+
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.classList.add('sparkle');
+            sparkle.style.left = Math.random() * 100 + 'vw';
+            sparkle.style.top = Math.random() * 100 + 'vh';
+            sparkle.style.animationDuration = (Math.random() * 2 + 2) + 's';
+            sparkle.style.animationDelay = Math.random() * 2 + 's';
+            bgEffects.appendChild(sparkle);
+        }
+
+        // Inisialisasi bintang & interval hati
+        for (let i = 0; i < 25; i++) createSparkle();
+        for (let i = 0; i < 8; i++) setTimeout(createFloatingHeart, i * 600);
+        setInterval(createFloatingHeart, 900);
+
+        // 2. Animasi Hati Saat Klik / Sentuh Layar
+        document.addEventListener('click', (e) => {
+            const clickHeart = document.createElement('div');
+            clickHeart.classList.add('click-heart');
+            const emojis = ['❤️', '💖', '💗', '💓', '💕'];
+            clickHeart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            clickHeart.style.left = e.clientX + 'px';
+            clickHeart.style.top = e.clientY + 'px';
+            document.body.appendChild(clickHeart);
+
+            setTimeout(() => clickHeart.remove(), 900);
+        });
+
+        // 3. Musik Latar Romantis (Web Audio API - Music Box lembut tanpa file eksternal)
+        let audioCtx = null;
+        let isPlaying = false;
+        let musicInterval = null;
+        const musicBtn = document.getElementById('musicBtn');
+        const musicText = document.getElementById('musicText');
+
+        // Melodi lembut romantis (frekuensi Hz)
+        const melody = [
+            { f: 523.25, d: 0.6 }, { f: 659.25, d: 0.6 }, { f: 783.99, d: 0.6 }, { f: 1046.50, d: 1.0 },
+            { f: 880.00, d: 0.6 }, { f: 783.99, d: 0.6 }, { f: 659.25, d: 1.0 },
+            { f: 587.33, d: 0.6 }, { f: 659.25, d: 0.6 }, { f: 783.99, d: 0.6 }, { f: 880.00, d: 1.0 },
+            { f: 783.99, d: 0.6 }, { f: 659.25, d: 0.6 }, { f: 523.25, d: 1.2 },
+            { f: 493.88, d: 0.6 }, { f: 587.33, d: 0.6 }, { f: 783.99, d: 0.6 }, { f: 659.25, d: 1.2 }
+        ];
+        let noteIndex = 0;
+
+        function playTone(freq, duration) {
+            if (!audioCtx || !isPlaying) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            
+            gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.09, audioCtx.currentTime + 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration + 0.8);
+            
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            
+            osc.start();
+            osc.stop(audioCtx.currentTime + duration + 0.9);
+        }
+
+        function startMusic() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            isPlaying = true;
+            musicBtn.classList.add('playing');
+            musicText.innerText = 'Musik Nyala';
+
+            const playNext = () => {
+                if (!isPlaying) return;
+                const note = melody[noteIndex];
+                playTone(note.f, note.d);
+                noteIndex = (noteIndex + 1) % melody.length;
+                musicInterval = setTimeout(playNext, note.d * 950);
+            };
+            playNext();
+        }
+
+        function stopMusic() {
+            isPlaying = false;
+            clearTimeout(musicInterval);
+            musicBtn.classList.remove('playing');
+            musicText.innerText = 'Putar Musik';
+        }
+
+        musicBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (isPlaying) stopMusic();
+            else startMusic();
+        });
+
+        // 4. Alur Membuka Surat & Animasi Amplop
+        const openLetterBtn = document.getElementById('openLetterBtn');
+        const introCard = document.getElementById('introCard');
+        const envelopeSection = document.getElementById('envelopeSection');
+        const envelopeWrapper = document.getElementById('envelopeWrapper');
+        const letterContainer = document.getElementById('letterContainer');
+
+        openLetterBtn.addEventListener('click', () => {
+            // Putar musik otomatis saat surat dibuka (diizinkan browser karena interaksi klik)
+            if (!isPlaying) startMusic();
+
+            // Sembunyikan halaman awal
+            introCard.classList.add('hidden');
+
+            // Tampilkan amplop
+            setTimeout(() => {
+                envelopeSection.classList.add('show');
+                
+                // Buka tutup amplop
+                setTimeout(() => {
+                    envelopeWrapper.classList.add('open');
+
+                    // Tampilkan isi surat lengkap
+                    setTimeout(() => {
+                        envelopeSection.style.display = 'none';
+                        letterContainer.classList.add('show');
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }, 1200);
+                }, 400);
+            }, 350);
+        });
+
+        // 5. Logika Tombol Kejutan
+        const surpriseBtn = document.getElementById('surpriseBtn');
+        const surpriseModal = document.getElementById('surpriseModal');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+
+        surpriseBtn.addEventListener('click', () => {
+            surpriseModal.classList.add('active');
+        });
+
+        closeModalBtn.addEventListener('click', () => {
+            surpriseModal.classList.remove('active');
+        });
+
+        surpriseModal.addEventListener('click', (e) => {
+            if (e.target === surpriseModal) {
+                surpriseModal.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
